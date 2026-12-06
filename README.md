@@ -1,16 +1,42 @@
-# React + Vite
+# Interactive 3D Solar System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive 3D Solar System visualizer built with **React 19**, **Three.js**, **React Three Fiber**, **Framer Motion**, and **Tailwind CSS**.
 
-Currently, two official plugins are available:
+**Live Demo:** [3dgezegen-menim-ilk-kodum.vercel.app](https://3dgezegen-menim-ilk-kodum.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **3D Orbital Simulation:** All 8 planets (Mercury through Neptune) orbiting the Sun inside a 5,000-star procedural starfield (`@react-three/drei`).
+- **Smooth Camera Tracking:** Click any planet to smoothly focus and follow it with interpolated camera transitions (`OrbitControls` + `useFrame` lerp).
+- **Animated Planet Info Panel:** Glassmorphic sidebar powered by Framer Motion displaying each planet's overview, distance from the Sun, orbital speed, and relative scale.
+- **Interactive Controls:** Full orbit rotation, zoom, pan, and a one-click **Reset View** control.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React 19, Vite 7, Tailwind CSS v4
+- **3D Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`
+- **Animations:** Framer Motion
+- **Deployment:** Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── Scene.jsx       # Three.js Canvas, Starfield, OrbitControls & CameraController
+│   ├── Sun.jsx         # Central Sun mesh and lighting
+│   ├── Planet.jsx      # Individual planet meshes & orbital motion
+│   └── UIOverlay.jsx   # HUD header, Reset View button & Framer Motion detail sidebar
+├── data/
+│   └── planets.js      # Solar system planet parameters and descriptions
+└── App.jsx             # Root state management (selected planet & view reset)
+```
+
+## Getting Started
+
+```bash
+git clone https://github.com/SukurNebiyev/solar-system-3d.git
+cd solar-system-3d
+npm install
+npm run dev
+```
